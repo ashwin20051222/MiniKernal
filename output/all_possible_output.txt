@@ -1,0 +1,217 @@
+
+===== Default SJF Startup =====
+=========================================
+         MiniKernal v1 Simulator         
+=========================================
+
+Available Commands:
+  run <name> <burst>
+  kill <pid|name>
+  ps
+  help
+  exit
+
+
+Scheduler Selection:
+  [1] FIFO
+  [2] Round Robin
+  [3] SJF
+Enter choice (default 3): 
+Selected: SJF
+
+=========================================
+System Ready. Type commands below.
+=========================================
+
+MiniKernal> 
+===== FIFO Startup =====
+=========================================
+         MiniKernal v1 Simulator         
+=========================================
+
+Available Commands:
+  run <name> <burst>
+  kill <pid|name>
+  ps
+  help
+  exit
+
+
+Scheduler Selection:
+  [1] FIFO
+  [2] Round Robin
+  [3] SJF
+Enter choice (default 3): 
+Selected: FIFO
+
+=========================================
+System Ready. Type commands below.
+=========================================
+
+MiniKernal> 
+===== Round Robin Startup =====
+=========================================
+         MiniKernal v1 Simulator         
+=========================================
+
+Available Commands:
+  run <name> <burst>
+  kill <pid|name>
+  ps
+  help
+  exit
+
+
+Scheduler Selection:
+  [1] FIFO
+  [2] Round Robin
+  [3] SJF
+Enter choice (default 3): Enter quantum (default 2): 
+Selected: Round Robin (q=4)
+
+=========================================
+System Ready. Type commands below.
+=========================================
+
+MiniKernal> 
+===== Round Robin Invalid Quantum Falls Back To 2 =====
+=========================================
+         MiniKernal v1 Simulator         
+=========================================
+
+Available Commands:
+  run <name> <burst>
+  kill <pid|name>
+  ps
+  help
+  exit
+
+
+Scheduler Selection:
+  [1] FIFO
+  [2] Round Robin
+  [3] SJF
+Enter choice (default 3): Enter quantum (default 2): 
+Selected: Round Robin (q=2)
+
+=========================================
+System Ready. Type commands below.
+=========================================
+
+MiniKernal> 
+===== Empty Stats =====
+=========================================
+         MiniKernal v1 Simulator         
+=========================================
+
+Available Commands:
+  run <name> <burst>
+  kill <pid|name>
+  ps
+  help
+  exit
+
+
+Scheduler Selection:
+  [1] FIFO
+  [2] Round Robin
+  [3] SJF
+Enter choice (default 3): 
+Selected: SJF
+
+=========================================
+System Ready. Type commands below.
+=========================================
+
+MiniKernal> =========================================
+                 STATS                   
+=========================================
+Total ticks: 0
+Total processes: 0
+
+PID	NAME		WT	RT	TAT	BURST
+-------------------------------------------------
+
+Terminated: 0
+Average Waiting Time: 0.00
+Average Response Time: 0.00
+Average Turnaround Time: 0.00
+Throughput: 0.0000 proc/tick
+Context switches: 0
+=========================================
+MiniKernal> 
+===== Interactive Command Coverage =====
+=========================================
+         MiniKernal v1 Simulator         
+=========================================
+
+Available Commands:
+  run <name> <burst>
+  kill <pid|name>
+  ps
+  help
+  exit
+
+
+Scheduler Selection:
+  [1] FIFO
+  [2] Round Robin
+  [3] SJF
+Enter choice (default 3): 
+Selected: SJF
+
+=========================================
+System Ready. Type commands below.
+=========================================
+
+MiniKernal> Commands: run <name> <burst>, kill <pid|name>, ps, stats, help, exit
+MiniKernal> No processes.
+MiniKernal> Process created: PID=1, NAME=alpha, BURST=5
+MiniKernal> PID	NAME		STATE		START_TIME	BURST	REMAIN
+-----------------------------------------------------------------
+1	alpha     	RUNNING   	1773637036	5	5
+MiniKernal> Process created: PID=2, NAME=dup, BURST=10
+MiniKernal> Process created: PID=3, NAME=dup, BURST=10
+MiniKernal> Multiple processes named 'dup' were found.
+Please choose a PID to kill from the list below:
+PID	NAME		STATE		START_TIME	BURST	REMAIN
+-----------------------------------------------------------------
+2	dup       	READY     	1773637036	10	10
+3	dup       	READY     	1773637036	10	10
+MiniKernal> Process terminated successfully: PID=2
+MiniKernal> Process PID=2 is already terminated.
+MiniKernal> No process with PID=999 has been found.
+MiniKernal> No process named 'ghost' has been found.
+MiniKernal> Usage: run <name> <burst>
+MiniKernal> Process created: PID=4, NAME=beta, BURST=4
+MiniKernal> invalid argument
+MiniKernal> invalid PID
+MiniKernal> =========================================
+                 STATS                   
+=========================================
+Total ticks: 15
+Total processes: 4
+
+PID	NAME		WT	RT	TAT	BURST
+-------------------------------------------------
+1	alpha     	1	1	6	5
+2	dup       	-7	-1	3	10
+
+Terminated: 2
+Average Waiting Time: -3.00
+Average Response Time: 0.50
+Average Turnaround Time: 4.50
+Throughput: 0.1333 proc/tick
+Context switches: 2
+=========================================
+MiniKernal> Unknown command: unknowncmd
+MiniKernal> 
+===== Rare Internal Messages In Source =====
+The following messages exist in the code but are not normally triggered by the CLI flow:
+Error: invalid process name.
+Error: invalid burst.
+Error: memory allocation failed
+Error: invalid name.
+Error: invalid search parameters.
+ERROR: queue allocation failed
+ERROR: queue grow failed

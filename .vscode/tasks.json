@@ -1,0 +1,33 @@
+{
+    "tasks": [
+        {
+            "type": "cppbuild",
+            "label": "C/C++: gcc build active file",
+            "command": "/usr/bin/gcc",
+            "args": [
+                "-fdiagnostics-color=always",
+                "-g",
+                "-I${workspaceFolder}/include",
+                "${workspaceFolder}/src/main.c",
+                "${workspaceFolder}/src/process.c",
+                "${workspaceFolder}/src/scheduler.c",
+                "${workspaceFolder}/src/command.c",
+                "${workspaceFolder}/src/stats.c",
+                "-o",
+                "${workspaceFolder}/minikernal"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "detail": "Build the full MiniKernal project."
+        }
+    ],
+    "version": "2.0.0"
+}
